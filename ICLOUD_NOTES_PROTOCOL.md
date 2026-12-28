@@ -119,6 +119,8 @@ Password-locked notes (`CryptoWrappedKey` present) are read-only/out of scope.
 First run of `notes/linux/icloud` (`cargo run --example probe`) against a real account
 (655 notes, 19 folders, no Advanced Data Protection):
 
+- Since about 2026-12-11, `signin/init` answers **503** unless the request carries `X-Apple-Frame-Id`
+  with the same value as `X-Apple-OAuth-State` (checked 2026-12-28 with an account that does not exist).
 - Sign-in: SRP-6a as implemented in `srp.rs` is accepted. `signin/complete` answers **409**
   for 2FA. **No code is pushed until the client does `GET /appleauth/auth`** (the 2FA
   options request, which also returns `trustedPhoneNumbers`). Resend is
